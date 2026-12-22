@@ -5,13 +5,15 @@
 We extend Fernau and Rystsov's affirmative answer to their question on intermediate reset thresholds (2026, arXiv:2611.09136v1, §7, p. 19, second bullet, answered in Proposition 24, p. 10) by distributing letter counts among commuting chains. For a direct product of commutative automata, prescribe each factor's threshold and the letters allowed to move its states. The possible product thresholds fill an integer interval from a minimum covering cost to a maximum matching weight. With all d letters available to every factor, the upper endpoint is the sum of the d largest thresholds, or of all thresholds if there are fewer factors.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25509065](https://doi.org/10.5281/zenodo.25509065)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25509064](https://doi.org/10.5281/zenodo.25509064)
 - License: CC-BY-4.0
 - Version: 1
 - Mathesis record: [fernau-rystsov-2026-intermediate-reset-thresholds](https://mathesis-omega-research.apps.chrono-ai.fun/papers/fernau-rystsov-2026-intermediate-reset-thresholds?version=1)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Extending Fernau and Rystsov's interval for intermediate reset thresholds to restricted alphabets. Mathesis, version 1. https://mathesis-omega-research.apps.chrono-ai.fun/papers/fernau-rystsov-2026-intermediate-reset-thresholds?version=1
+Haobo Ma, Wenlin Zhang (2026). Extending Fernau and Rystsov's interval for intermediate reset thresholds to restricted alphabets. Mathesis, version 1. https://doi.org/10.5281/zenodo.25509065
 
 ## Statement progress
 
