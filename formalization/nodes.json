@@ -1,0 +1,78 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:fernau-rystsov-2026-intermediate-reset-thresholds:1:s1",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "78baa51958f4c19f829c3a01a133e51dcd7adc35",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/78baa51958f4c19f829c3a01a133e51dcd7adc35/D5/S0/Automata/FernauRystsovIntermediateReset.lean"
+      },
+      "lineage": "collected:fernau-rystsov-2026-intermediate-reset-thresholds:s1",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "fernau-rystsov-2026-intermediate-reset-thresholds",
+      "scope": "in_scope",
+      "statement": "Fix $k\\ge1$, a finite nonempty alphabet $\\Sigma$, nonempty subsets\n$S_i\\subseteq\\Sigma$ and integers $r_i\\ge0$ for $1\\le i\\le k$.\nAmong commutative DFAs $A_i$ over $\\Sigma$ with reset thresholds $r_i$\nand identity actions outside $S_i$, the possible reset thresholds of\ntheir direct product are precisely the integers from $L$ to $U$, where\n\\[\n\\begin{aligned}\n L&=\\min\\Big\\{\\sum_{x\\in\\Sigma}t_x :\n t\\in\\mathbb Z_{\\ge0}^{\\Sigma},\\\n \\sum_{x\\in S_i}t_x\\ge r_i\\ \\text{for every }i\\Big\\},\\\\\n U&=\\max\\Big\\{\\sum_{i\\in I}r_i :\n I\\subseteq\\{1,\\ldots,k\\},\\\n \\text{there are distinct }x_i\\in S_i\\text{ for }i\\in I\\Big\\}.\n\\end{aligned}\n\\]\nEvery value occurs with $r_i+1$ states in each $A_i$ and no directed\ncycles other than loops.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Extending Fernau and Rystsov's interval for intermediate reset thresholds to restricted alphabets",
+      "toolchain": null,
+      "version": 1,
+      "work": "fernau-rystsov-2026-intermediate-reset-thresholds"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s2",
+      "contributor": null,
+      "identity": "collected:fernau-rystsov-2026-intermediate-reset-thresholds:1:s2",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "78baa51958f4c19f829c3a01a133e51dcd7adc35",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/78baa51958f4c19f829c3a01a133e51dcd7adc35/D5/S0/Automata/FernauRystsovIntermediateReset.lean"
+      },
+      "lineage": "collected:fernau-rystsov-2026-intermediate-reset-thresholds:s2",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "fernau-rystsov-2026-intermediate-reset-thresholds",
+      "scope": "in_scope",
+      "statement": "For $k\\ge1$ commutative DFAs over a common alphabet of $d\\ge1$ letters\nwith prescribed integer reset thresholds $r_1\\ge\\cdots\\ge r_k\\ge0$,\nthe possible direct product reset thresholds are all integers from\n$r_1$ to $\\sum_{i=1}^{\\min(k,d)}r_i$ inclusive.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Extending Fernau and Rystsov's interval for intermediate reset thresholds to restricted alphabets",
+      "toolchain": null,
+      "version": 1,
+      "work": "fernau-rystsov-2026-intermediate-reset-thresholds"
+    }
+  ]
+}

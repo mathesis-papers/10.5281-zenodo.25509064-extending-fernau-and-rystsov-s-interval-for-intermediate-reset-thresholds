@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, cite it."
+title: "Extending Fernau and Rystsov's interval for intermediate reset thresholds to restricted alphabets"
+authors:
+  - name: "Haobo Ma"
+  - name: "Wenlin Zhang"
+date-released: "2026-12-22"
+version: "1"
+url: "https://mathesis-omega-research.apps.chrono-ai.fun/papers/fernau-rystsov-2026-intermediate-reset-thresholds?version=1"
+license: "CC-BY-4.0"

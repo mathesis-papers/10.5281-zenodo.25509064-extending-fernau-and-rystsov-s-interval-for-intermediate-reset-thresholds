@@ -1,0 +1,220 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Extending Fernau and Rystsov's interval for intermediate reset thresholds to restricted alphabets},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Commutative automata; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Extending Fernau and Rystsov's interval for intermediate reset thresholds to restricted alphabets}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{20 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend Fernau and Rystsov's affirmative answer to their question on
+intermediate reset thresholds (2026, arXiv:2611.09136v1, \S7, p.~19,
+second bullet, answered in Proposition~24, p.~10) by distributing letter
+counts among commuting chains.
+For a direct product of commutative automata, prescribe each factor's
+threshold and the letters allowed to move its states. The possible
+product thresholds fill an integer interval from a minimum covering
+cost to a maximum matching weight. With all $d$ letters available to
+every factor, the upper endpoint is the sum of the $d$ largest thresholds,
+or of all thresholds if there are fewer factors.
+\end{abstract}
+
+\section{Which letters can the factors share?}
+
+Fernau and Rystsov \cite[\S7, p.~19, second bullet]{fr} ask,
+\begin{quote}
+Can we show that each \textquotedblleft intermediate number\textquotedblright{}
+between the lower and upper bound of Proposition 7 can be attained?
+\end{quote}
+For two factor thresholds $r,s$, the bounds are $\max(r,s)$ and $r+s$
+\cite[Proposition~7, pp.~5--6]{fr}. Their Proposition~24 on p.~10
+already answers yes with partially ordered factors.
+We show how prescribing the letters available to each factor changes
+both bounds while preserving every intermediate value.
+
+A deterministic finite automaton (DFA) has a finite nonempty state set
+$Q$ and a total map on $Q$ for each letter of a finite nonempty alphabet
+$\Sigma$. We read a word $w$ from left to right and write $Qw$ for the
+image of $Q$. The empty word acts identically. A reset word makes $Qw$
+a singleton. The minimum length of such a word is the reset threshold.
+We assume throughout that resets exist.
+
+A direct product reads the same word in all coordinates of the full
+Cartesian product. Its image is the product of the images, so a word
+resets it exactly when it resets all factors \cite[Lemma~5, p.~5]{fr}.
+Projection gives the lower bound above. Concatenating shortest factor
+resets gives the upper bound since adding a prefix or suffix preserves a reset.
+Both arguments appear in Roman \cite[\S5, Lemmas~1--2, pp.~42--43]{roman}.
+
+A DFA is commutative if its letter maps commute pairwise. Then
+adjacent swaps preserve a word's action, so any word containing at least
+as many copies of each letter as a reset word is itself a reset.
+Indeed, it can be rearranged to begin with that reset.
+For background on minimal synchronizing words in commutative automata,
+see Fernau and Hoffmann \cite{fh}.
+
+\newpage
+\section{Covering and matching}
+
+Suppose factor $i$ has threshold $r_i$ and every letter outside
+$S_i\subseteq\Sigma$ acts identically on it. Letters in $S_i$ may also
+act identically. A common reset must spend at least $r_i$ letters in
+$S_i$, but one occurrence can count toward several such demands.
+
+\begin{theorem}\label{main}
+Fix $k\ge1$, a finite nonempty alphabet $\Sigma$, nonempty subsets
+$S_i\subseteq\Sigma$ and integers $r_i\ge0$ for $1\le i\le k$.
+Among commutative DFAs $A_i$ over $\Sigma$ with reset thresholds $r_i$
+and identity actions outside $S_i$, the possible reset thresholds of
+their direct product are precisely the integers from $L$ to $U$, where
+\[
+\begin{aligned}
+ L&=\min\Big\{\sum_{x\in\Sigma}t_x :
+ t\in\mathbb Z_{\ge0}^{\Sigma},\
+ \sum_{x\in S_i}t_x\ge r_i\ \text{for every }i\Big\},\\
+ U&=\max\Big\{\sum_{i\in I}r_i :
+ I\subseteq\{1,\ldots,k\},\
+ \text{there are distinct }x_i\in S_i\text{ for }i\in I\Big\}.
+\end{aligned}
+\]
+Every value occurs with $r_i+1$ states in each $A_i$ and no directed
+cycles other than loops.
+\end{theorem}
+
+\begin{proof}
+Deleting letters outside $S_i$ preserves the action on $A_i$.
+Thus the letter counts of any product reset satisfy the constraints
+for $L$. A feasible vector exists, for example the constant vector
+with entries $\max_i r_i$.
+
+For the upper bound choose a shortest reset of each factor and let
+$c_{ix}$ count its occurrences of $x$. Row $i$ sums to $r_i$ and
+vanishes outside $S_i$ by minimality. Put
+\[
+             F(C)=\sum_{x\in\Sigma}\max_i c_{ix},
+             \qquad C=(c_{ix}).
+\]
+Taking each letter with its maximum multiplicity resets all factors by
+commutativity. This extends the argument of Fernau and Rystsov
+\cite[Proposition~31 and Remark~32, p.~13]{fr}.
+Assign each positive column maximum to one row attaining it.
+A row receives at most its row sum. Choosing one assigned letter
+per receiving row gives distinct representatives, so $F(C)\le U$.
+Equivalently, $U$ is the maximum weight of a matching between
+factors and allowed letters with edge weight $r_i$ at factor $i$.
+
+We next realize $F(C)$ exactly for \emph{every} nonnegative integer
+matrix with these row sums and restrictions. For each row use
+Gerbush and Heeringa's stack construction \cite[\S3, Fig.~3]{gh}
+with the nonempty strings $x^{c_{ix}}$.
+Take a fixed sink $0$ and states $(x,j)$ for $1\le j\le c_{ix}$.
+Letter $x$ takes $(x,j)$ to $(x,j-1)$, with $(x,0)=0$, and fixes
+all other chains. The letters commute because they move disjoint
+chains and fix their common sink. Every move decreases the distance
+to the sink.
+
+Write $|w|_x$ for the number of copies of $x$ in $w$. The sink must
+be the final state of a reset. Checking the far end of each chain gives
+\[
+             w\text{ resets factor }i
+             \quad\Longleftrightarrow\quad
+             |w|_x\ge c_{ix}\quad(x\in\Sigma).
+\]
+Hence factor $i$ has threshold $r_i$ on $r_i+1$ states, including a
+singleton for a zero row. The product threshold is exactly $F(C)$.
+
+For a minimizing cover $t$, distribute $r_i$ units in row $i$ among
+$S_i$, using at most $t_x$ in column $x$. This is possible separately
+in every row since the capacities there sum to at least $r_i$.
+Then $F(C)\le L$, forcing equality. For a maximizing matching,
+put the whole demand of each matched row on its matched letter.
+Place every unmatched demand on any allowed letter of its row.
+The matched columns alone contribute at least $U$, so equality holds.
+
+Finally, pass from the first matrix to the second, one row at a time.
+Transfer one unit from an entry above its target to one below its target.
+Both letters are allowed and each transfer decreases the sum of absolute
+discrepancies by two. One column maximum can fall by at most one and
+another can rise by at most one. Thus $F$ changes by at most one per
+transfer and visits every integer between its endpoint values.
+\end{proof}
+
+\begin{corollary}
+For $k\ge1$ commutative DFAs over a common alphabet of $d\ge1$ letters
+with prescribed integer reset thresholds $r_1\ge\cdots\ge r_k\ge0$,
+the possible direct product reset thresholds are all integers from
+$r_1$ to $\sum_{i=1}^{\min(k,d)}r_i$ inclusive.
+\end{corollary}
+\begin{proof}
+Allow all letters in each factor. A cover needs at least $r_1$ copies
+in total and can put them all on one letter. A matching can assign distinct
+letters to the $\min(k,d)$ heaviest factors and cannot match more.
+\end{proof}
+
+For example, take thresholds $4,3,2,1$ on $\{a,b,c\}$. Without
+restrictions the interval is $[4,9]$. If the first two factors can use
+only $a$ and the last two only $b,c$, a cover needs four copies of $a$
+and two further letters. A matching can take weights $4,2,1$.
+The interval becomes $[6,7]$.
+
+\section*{Related proofs and verification}
+For two factors the interval also follows from Ma and Zhang
+\cite[Theorem~1 and Corollaries~3--4, pp.~2--3]{mz}, who additionally
+prescribe prefix costs. Two Lean declarations cover two-factor attainment
+without a commutativity hypothesis.
+\begin{itemize}
+\item The AFTD declaration\\
+\href{https://github.com/rainwangphy/aftd-platform/blob/b059426e2955205d1f972979afc4a3a6d4174ce9/lean/AFTD/Kb/Tcs/Op1293IntermediateResetThreshold.lean}{\texttt{op\_1293\_intermediate\_reset\_threshold}}
+(9 November 2026) treats positive thresholds on any finite alphabet
+with at least two letters.
+\item In the namespace \texttt{D5.S0.Automata},\\
+\href{https://github.com/the-omega-institute/trureturing/blob/78baa51958f4c19f829c3a01a133e51dcd7adc35/D5/S0/Automata/FernauRystsovIntermediateReset.lean}{\texttt{FernauRystsovIntermediateReset.result}}
+realizes all admissible triples $(r,s,m)$ of factor and product
+thresholds on a binary alphabet with $r+1,s+1$ states, allowing zero
+thresholds.
+\end{itemize}
+Theorem~\ref{main} and its corollary have written proofs
+above. The accompanying program checks bounded instances of the construction.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{fh} H.~Fernau and S.~Hoffmann,
+\emph{Extensions to Minimal Synchronizing Words},
+\href{https://doi.org/10.25596/jalc-2019-287}{Journal of Automata, Languages and Combinatorics 24 (2019), 287--307}.
+\bibitem{fr} H.~Fernau and I.~Rystsov,
+\emph{Shortest Synchronizing Words on Product Automata},
+\href{https://arxiv.org/pdf/2611.09136v1}{arXiv:2611.09136v1} (2026).
+\bibitem{gh} M.~Gerbush and B.~Heeringa,
+\emph{Approximating Minimum Reset Sequences},
+\href{https://doi.org/10.1007/978-3-642-18098-9_17}{CIAA, pp.~154--162} (2011).
+\href{https://www.cs.williams.edu/~heeringa/publications/ciaa.pdf}{Author version}, pp.~6--7.
+\bibitem{mz} H.~Ma and W.~Zhang,
+\emph{Sharp costs for the shortest reset prefix question of Fernau and Rystsov},
+\href{https://zenodo.org/records/25416442}{Zenodo, version 2} (19 December 2026).
+\bibitem{roman} A.~Roman,
+\emph{Two Simple Methods for Obtaining New Classes of Automata Fulfilling
+\v{C}ern\'y Conjecture},
+\href{https://ruj.uj.edu.pl/handle/item/156200}{Schedae Informaticae 16 (2007), 35--46}.
+\end{thebibliography}
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}

@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 60461,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "9c1599e133876cc53b6ff80eb6b0dff0249d8bfac83138e1f1fe70c868049733",
+      "sha256": "9c1599e133876cc53b6ff80eb6b0dff0249d8bfac83138e1f1fe70c868049733"
+    },
+    "source": {
+      "bytes": 6435,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "22343b6065d25eee849d923ac18eb0e3e85e279515a55c50f4f891dd930604c8",
+      "sha256": "22343b6065d25eee849d923ac18eb0e3e85e279515a55c50f4f891dd930604c8"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "We extend Fernau and Rystsov's affirmative answer to their question on intermediate reset thresholds (2026, arXiv:2611.09136v1, §7, p. 19, second bullet, answered in Proposition 24, p. 10) by distributing letter counts among commuting chains. For a direct product of commutative automata, prescribe each factor's threshold and the letters allowed to move its states. The possible product thresholds fill an integer interval from a minimum covering cost to a maximum matching weight. With all d letters available to every factor, the upper endpoint is the sum of the d largest thresholds, or of all thresholds if there are fewer factors.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 1,
+    "doi": null,
+    "kind": "note",
+    "lean_source": {
+      "revision": "78baa51958f4c19f829c3a01a133e51dcd7adc35",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/78baa51958f4c19f829c3a01a133e51dcd7adc35/D5/S0/Automata/FernauRystsovIntermediateReset.lean"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 60461,
+      "sha256": "9c1599e133876cc53b6ff80eb6b0dff0249d8bfac83138e1f1fe70c868049733",
+      "url": "/api/v1/collected-papers/fernau-rystsov-2026-intermediate-reset-thresholds/files/pdf?version=1"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-12-22T01:37:32.227814519Z",
+    "record": "fernau-rystsov-2026-intermediate-reset-thresholds",
+    "repository_name": "10.5281-zenodo.25509064-extending-fernau-and-rystsov-s-interval-for-intermediate-reset-thresholds",
+    "source": {
+      "bytes": 6435,
+      "sha256": "22343b6065d25eee849d923ac18eb0e3e85e279515a55c50f4f891dd930604c8",
+      "url": "/api/v1/collected-papers/fernau-rystsov-2026-intermediate-reset-thresholds/files/source?version=1"
+    },
+    "title": "Extending Fernau and Rystsov's interval for intermediate reset thresholds to restricted alphabets",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-12-22T01:37:32.227814519Z",
+        "revision": "1",
+        "version": 1,
+        "version_label": null
+      }
+    ],
+    "work": "fernau-rystsov-2026-intermediate-reset-thresholds"
+  }
+}
